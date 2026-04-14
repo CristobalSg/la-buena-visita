@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Layout, Button, Drawer, Row, Col } from 'antd';
 import { HomeOutlined, InfoCircleOutlined, MenuOutlined } from '@ant-design/icons';
 import Link from 'next/link';
@@ -13,21 +13,34 @@ type MainLayoutProps = {
   children: React.ReactNode;
 };
 
+const navItems = [
+  {
+    href: '/',
+    label: 'INICIO',
+    icon: <HomeOutlined />,
+  },
+  {
+    href: '/quehacer',
+    label: '¿QUÉ HACER?',
+    icon: <InfoCircleOutlined />,
+  },
+  {
+    href: '/info',
+    label: 'ACTIVIDADES',
+    icon: <InfoCircleOutlined />,
+  },
+];
+
 const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const pathname = usePathname();
-  const [selected, setSelected] = useState(pathname);
-  const [isDrawerVisible, setIsDrawerVisible] = useState(false); 
-  const [isTransitioning, setIsTransitioning] = useState(false);  
+  const selected = pathname ?? '/';
+  const [isDrawerVisible, setIsDrawerVisible] = useState(false);
 
   const handleDrawerOpen = () => setIsDrawerVisible(true);
   const handleDrawerClose = () => setIsDrawerVisible(false);
 
   useEffect(() => {
-    setSelected(pathname);
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setIsTransitioning(false);  
-    }, 290);
+    setIsDrawerVisible(false);
   }, [pathname]);
 
   return (
@@ -39,71 +52,64 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         </div>
 
         <nav className="nav-buttons" style={navStyle}>
-          <Link href="/" passHref>
-            <Button
-              type="link"
-              style={{
-                fontWeight: selected === '/' ? 'bold' : 'normal',
-                textDecoration: selected === '/' ? 'underline' : 'none',
-                color: 'black',
-                fontSize: '1.25em',
-              }}
-            >
-              INICIO
-            </Button>
-          </Link>
-          <Link href="/quehacer" passHref>
-            <Button
-              type="link"
-              style={{
-                fontWeight: selected === '/quehacer' ? 'bold' : 'normal',
-                textDecoration: selected === '/quehacer' ? 'underline' : 'none',
-                color: 'black',
-                fontSize: '1.25em',
-              }}
-            >
-              ¿QUÉ HACER?
-            </Button>
-          </Link>
-          <Link href="/info" passHref>
-            <Button
-              type="link"
-              style={{
-                fontWeight: selected === '/info' ? 'bold' : 'normal',
-                textDecoration: selected === '/info' ? 'underline' : 'none',
-                color: 'black',
-                fontSize: '1.25em',
-              }}
-            >
-              ACTIVIDADES
-            </Button>
-          </Link>
+          {navItems.map((item) => (
+            <Link key={item.href} href={item.href} passHref>
+              <Button
+                type="link"
+                style={{
+                  fontWeight: selected === item.href ? 'bold' : 'normal',
+                  textDecoration: selected === item.href ? 'underline' : 'none',
+                  color: 'black',
+                  fontSize: '1.25em',
+                }}
+              >
+                {item.label}
+              </Button>
+            </Link>
+          ))}
         </nav>
 
-        <Button type="text" icon={<MenuOutlined />} className="menu-button" onClick={handleDrawerOpen} />
-        
-        <Drawer title="LA BUENA VISITA" placement="right" onClose={handleDrawerClose} open={isDrawerVisible}>
+        <Button
+          type="text"
+          icon={<MenuOutlined />}
+          className="menu-button"
+          onClick={handleDrawerOpen}
+          aria-label="Abrir menú de navegación"
+        />
+
+        <Drawer
+          title={
+            <div className="drawer-title-block">
+              <span className="drawer-title">LA BUENA VISITA</span>
+              <span className="drawer-subtitle">Navega por el contenido principal</span>
+            </div>
+          }
+          placement="right"
+          onClose={handleDrawerClose}
+          open={isDrawerVisible}
+          className="mobile-nav-drawer"
+        >
           <Row>
             <Col xs={24}>
-              <Link href="/" passHref>
-                <Button className="drawer-link" type="link" icon={<HomeOutlined />} onClick={handleDrawerClose}>INICIO</Button>
-              </Link>
-            </Col>
-            <Col xs={24}>
-              <Link href="/quehacer" passHref>
-                <Button className="drawer-link" type="link" icon={<InfoCircleOutlined />} onClick={handleDrawerClose}>¿QUÉ HACER?</Button>
-              </Link>
-            </Col>
-            <Col xs={24}>
-              <Link href="/info" passHref>
-                <Button className="drawer-link" type="link" icon={<InfoCircleOutlined />} onClick={handleDrawerClose}>ACTIVIDADES</Button>
-              </Link>
+              <div className="drawer-nav-list">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`drawer-nav-link${selected === item.href ? ' active' : ''}`}
+                    onClick={handleDrawerClose}
+                  >
+                    <span className="drawer-nav-icon">{item.icon}</span>
+                    <span className="drawer-nav-label">{item.label}</span>
+                  </Link>
+                ))}
+              </div>
             </Col>
           </Row>
         </Drawer>
       </Header>
 
-      <Content style={{ ...contentStyle, opacity: isTransitioning ? 0 : 1 }}>
+      <Content style={contentStyle}>
         {selected === '/' && (
           <img
             className="img-caplc"
@@ -157,9 +163,6 @@ const contentStyle = {
   minHeight: '100vh',
   background: '#F0F8FF',
   fontSize: '1.25em',
-  transition: 'opacity 0s ease-in-out',  
-  transitionDuration: '290ms',
-  opacity: 1,
 };
 
 const contentContainerStyle = {

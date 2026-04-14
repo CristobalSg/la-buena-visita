@@ -100,8 +100,8 @@ export default function Component() {
         <CardGrid cardData={cardData} />
         
         <TwoColumnPhotos photos={[
-          '/images/afi_1.png',
-          '/images/afi_2.png',
+          '/images/afi_1.webp',
+          '/images/afi_2.webp',
         ]} />
 
         <Divider style={{marginBlock: "4rem"}}></Divider>

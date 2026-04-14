@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import React from 'react';
 import { Row, Col, Typography, Button, Card, Image } from 'antd';
+import { ArrowRightOutlined } from '@ant-design/icons';
 import type { NextPage } from 'next';
 
 const { Paragraph } = Typography;
@@ -23,7 +24,7 @@ const Home: NextPage = () => {
             objectFit: "cover",
             filter: "drop-shadow(1px 1px 6px rgba(0, 0, 0, 0.3))"
           }}
-          src="/images/logo-manual-buean-visita.png"
+          src="/images/logo-manual-buean-visita.webp"
           alt="Manual de la Buena Visita Logo"
         />
       </div>
@@ -48,19 +49,18 @@ const Home: NextPage = () => {
                 <Button
                   type="primary"
                   size="large"
+                  className="home-continue-button"
+                  icon={<ArrowRightOutlined />}
                   style={{
                     backgroundColor: '#006D5B',
                     borderColor: '#C4B5A6',
-                    // color: "#006D5B",
                     borderRadius: '9999px',
                     marginTop: '16px',
-                    boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.2)', // Sombra suave
+                    boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.2)',
                   }}
-                  onClick={() => console.log('Navegando a la siguiente página')}
                 >
-                  SIGUIENTE
+                  CONTINUAR
                 </Button>
-
               </Link>
             </div>
           </Card>
